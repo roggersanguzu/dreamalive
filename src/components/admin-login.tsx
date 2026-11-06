@@ -1,130 +1,16 @@
 ﻿"use client";
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import SitePhoto from "./site-photo";
-import { ArrowLeft, ArrowRight, Eye, EyeOff } from "./icons";
-import ThemeToggle from "./theme-toggle";
+import Brand from "./ui/brand";
+import ThemeControls from "./ui/theme-controls";
 export default function AdminLogin() {
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [visible, setVisible] = useState(false);
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setLoading(true);
-    setError("");
-    const form = new FormData(event.currentTarget);
+  const [busy, setBusy] = useState(false), [error, setError] = useState(""), [visible, setVisible] = useState(false);
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault(); setBusy(true); setError(""); const form = new FormData(e.currentTarget);
     try {
-      const response = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: form.get("email"),
-          password: form.get("password"),
-        }),
-      });
-      const result = await response.json();
-      if (!response.ok) {
-        setError(result.error || "Unable to sign in.");
-        setLoading(false);
-        return;
-      }
-      // A full navigation clears cached authenticated server content after the cookie changes.
-      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-      window.location.assign("/admin");
-    } catch {
-      setError("Unable to connect. Please try again.");
-      setLoading(false);
-    }
+      const r = await fetch("/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: form.get("email"), password: form.get("password") }) });
+      const data = await r.json(); if (!r.ok) throw Error(data.error || "Unable to sign in."); window.location.assign("/admin");
+    } catch(e) { setError(e instanceof Error ? e.message : "Unable to connect."); setBusy(false); }
   }
-  return (
-    <main className="studio-login-page">
-      <header className="studio-login-header">
-        <Link href="/" className="text-link">
-          <ArrowLeft size={16} />
-          Back to portfolio
-        </Link>
-        <ThemeToggle />
-      </header>
-      <div className="studio-login-layout">
-        <aside className="studio-login-story">
-          <span className="overline">ERIC AYAMBA / CONTENT STUDIO</span>
-          <h1>
-            Good work.
-            <br />
-            <em>A story worth telling.</em>
-          </h1>
-          <p>
-            A private space to keep your community projects, ideas and
-            milestones moving forward.
-          </p>
-          <div className="studio-identity">
-            <SitePhoto mediaKey="brand.avatar" width={60} height={60} />
-            <span>
-              <b>People. Purpose. Possibility.</b>
-              <small>Rooted in community. Always growing.</small>
-            </span>
-          </div>
-        </aside>
-        <section className="studio-login-card" aria-labelledby="login-title">
-          <div className="studio-monogram">
-            EA<span>.</span>
-          </div>
-          <span className="overline">YOUR PRIVATE WORKSPACE</span>
-          <h2 id="login-title">Welcome back.</h2>
-          <p>Sign in to look after your portfolio.</p>
-          <form className="studio-login-form" onSubmit={submit}>
-            {error && (
-              <div className="admin-error" role="alert">
-                {error}
-              </div>
-            )}
-            <label htmlFor="email">Admin email</label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              autoComplete="username"
-              required
-              placeholder="Your admin email"
-            />
-            <label htmlFor="password">Password</label>
-            <div className="password-control">
-              <input
-                id="password"
-                name="password"
-                type={visible ? "text" : "password"}
-                autoComplete="current-password"
-                required
-                placeholder="Your password"
-              />
-              <button
-                type="button"
-                aria-label={visible ? "Hide password" : "Show password"}
-                aria-pressed={visible}
-                onClick={() => setVisible(!visible)}
-              >
-                {visible ? <EyeOff size={19} /> : <Eye size={19} />}
-              </button>
-            </div>
-            <button className="button admin-submit" disabled={loading}>
-              {loading ? (
-                "Signing in..."
-              ) : (
-                <>
-                  Enter dashboard
-                  <ArrowRight size={17} />
-                </>
-              )}
-            </button>
-          </form>
-          <p className="studio-login-note">
-            Protected access for the portfolio administrator.
-          </p>
-        </section>
-      </div>
-      <footer className="studio-login-footer">
-        Eric Ayamba · Education, leadership & community
-      </footer>
-    </main>
-  );
+  return <div className="da-site"><header className="da-header"><Brand /><ThemeControls/><Link href="/" className="da-text-link">Back to opportunities ↗</Link></header><main id="main-content" className="da-login"><section className="da-login-story"><span className="da-eyebrow">THE PEOPLE BEHIND THE POSSIBILITIES</span><h1>A small team.<br /><em>A world of impact.</em></h1><p>Every opportunity you share could be the beginning of someone’s next chapter.</p><div className="da-login-spark">✳</div><span>DREAM ALIVE NETWORK · KEEPING DREAMS ALIVE</span></section><section className="da-login-card"><span className="da-eyebrow">YOUR TEAM WORKSPACE</span><h2>Welcome back<span>.</span></h2><p>Sign in to keep possibilities moving forward.</p><form className="da-form" onSubmit={submit}>{error && <div className="da-alert da-error" role="alert">{error}</div>}<label>Email address<input name="email" type="email" autoComplete="username" required maxLength={254} placeholder="you@example.org" /></label><label>Password<div className="da-password"><input name="password" type={visible ? "text" : "password"} autoComplete="current-password" required maxLength={256} /><button type="button" onClick={() => setVisible(!visible)} aria-pressed={visible}>{visible ? "Hide" : "Show"}</button></div></label><button className="da-button da-dark" disabled={busy}>{busy ? "Signing in…" : "Enter workspace ↗"}</button></form><p className="da-login-note">For the main administrator and authorised account managers. Need access? Contact your platform administrator.</p></section></main></div>;
 }

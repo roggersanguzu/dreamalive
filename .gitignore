@@ -43,5 +43,3 @@ next-env.d.ts
 # Browser verification artifacts
 /test-results/
 /playwright-report/
-/.portrait-research.html
-/.school-research.html

@@ -1,13 +1,8 @@
-import { redirect } from "next/navigation";
+﻿import { redirect } from "next/navigation";
 import AdminLogin from "@/components/admin-login";
-import { isAdmin } from "@/lib/auth";
-
-export const metadata = {
-  title: "Admin sign in",
-  robots: { index: false, follow: false },
-};
-
+import { getSessionUser } from "@/lib/auth";
+export const metadata = { title: "Team sign in", robots: { index: false, follow: false } };
 export default async function LoginPage() {
-  if (await isAdmin()) redirect("/admin");
+  if (await getSessionUser()) redirect("/admin");
   return <AdminLogin />;
 }

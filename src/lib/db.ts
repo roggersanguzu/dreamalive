@@ -1,9 +1,9 @@
 ﻿import { MongoClient, type Db } from "mongodb";
 import dns from "node:dns";
 const uri = process.env.MONGODB_URI;
-const databaseName = process.env.MONGODB_DB || "eric_ayamba";
+const databaseName = process.env.MONGODB_DB || "dream_alive";
 declare global {
-  var __ericMongo: Promise<MongoClient> | undefined;
+  var __dreamAliveMongo: Promise<MongoClient> | undefined;
 }
 async function connect() {
   if (uri?.startsWith("mongodb+srv://")) {
@@ -31,11 +31,11 @@ async function connect() {
 }
 export async function getDatabase(): Promise<Db | null> {
   if (!uri) return null;
-  if (!global.__ericMongo) global.__ericMongo = connect();
+  if (!global.__dreamAliveMongo) global.__dreamAliveMongo = connect();
   try {
-    return (await global.__ericMongo).db(databaseName);
+    return (await global.__dreamAliveMongo).db(databaseName);
   } catch {
-    global.__ericMongo = undefined;
+    global.__dreamAliveMongo = undefined;
     throw new Error(
       "The database is unavailable. Check the MongoDB connection and network access settings.",
     );

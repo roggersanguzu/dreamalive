@@ -1,0 +1,9 @@
+import type {ReactNode} from "react";
+function SocialSvg({size=18,children}:{size?:number;children:ReactNode}){return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>;}
+function Facebook({size=18}:{size?:number}){return <SocialSvg size={size}><path d="M14 21v-8h3l.5-4H14V7c0-1 .3-2 2-2h2V2h-3c-3 0-5 2-5 5v2H7v4h3v8"/></SocialSvg>;}
+function Instagram({size=18}:{size?:number}){return <SocialSvg size={size}><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></SocialSvg>;}
+function Linkedin({size=18}:{size?:number}){return <SocialSvg size={size}><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V9h4v2"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></SocialSvg>;}
+function Youtube({size=18}:{size?:number}){return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>;}
+export default function SocialIcons() {
+  return <div className="portal-socials" aria-label="Social platforms - links coming soon">{[{name:"Facebook",icon:<Facebook size={17} />},{name:"LinkedIn",icon:<Linkedin size={17} />},{name:"Instagram",icon:<Instagram size={17} />},{name:"X",icon:<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.3-8.5L.8 2h6.5l4.5 6.7L18.9 2ZM17.8 20h1.7L6.3 4H4.5z"/></svg>},{name:"YouTube",icon:<Youtube size={18} />}].map(s => <span role="img" aria-label={`${s.name} - link coming soon`} title={`${s.name} · coming soon`} key={s.name}>{s.icon}</span>)}</div>;
+}

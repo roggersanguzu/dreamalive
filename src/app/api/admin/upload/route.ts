@@ -1,9 +1,12 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
-import { isAdmin } from "@/lib/auth";
+import { getSessionUser } from "@/lib/auth";
+import { sameOrigin, rateLimited, clientKey } from "@/lib/request-security";
 
 export async function POST(request: Request) {
-  if (!(await isAdmin())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!sameOrigin(request)) return NextResponse.json({ error: "Invalid origin." }, { status: 403 });
+  if (!(await getSessionUser())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (rateLimited(`upload:${clientKey(request)}`, 30, 600000)) return NextResponse.json({ error: "Too many uploads. Please try again later." }, { status: 429 });
 
   const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
   const apiKey = process.env.CLOUDINARY_API_KEY;
@@ -21,7 +24,7 @@ export async function POST(request: Request) {
   }
 
   const timestamp = Math.floor(Date.now() / 1000).toString();
-  const folder = isPdf ? "eric-ayamba-portfolio/documents" : "eric-ayamba-portfolio/projects";
+  const folder = isPdf ? "dream-alive/documents" : "dream-alive/opportunities";
   const signature = createHash("sha1").update(`folder=${folder}&timestamp=${timestamp}${apiSecret}`).digest("hex");
   const payload = new FormData();
   payload.set("file", file);
@@ -38,7 +41,7 @@ export async function POST(request: Request) {
   if (!cloudinaryResponse.ok || !result.secure_url) {
     return NextResponse.json({ error: result.error?.message || "Image upload failed." }, { status: 502 });
   }
-  const portfolioTransform = "f_auto,q_auto:good,c_limit,w_1600";
-  const normalizedUrl = isPdf ? result.secure_url : result.secure_url.replace("/upload/", `/upload/${portfolioTransform}/`);
+  const imageTransform = "f_auto,q_auto:good,c_limit,w_1600";
+  const normalizedUrl = isPdf ? result.secure_url : result.secure_url.replace("/upload/", `/upload/${imageTransform}/`);
   return NextResponse.json({ url: normalizedUrl });
 }

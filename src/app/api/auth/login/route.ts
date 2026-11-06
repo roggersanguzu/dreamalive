@@ -1,8 +1,7 @@
 ﻿import { NextResponse } from "next/server";
 import {
-  credentialsAreValid,
+  authenticate,
   createSessionToken,
-  syncAdminAccount,
   SESSION_COOKIE,
   sessionCookieOptions,
 } from "@/lib/auth";
@@ -22,8 +21,7 @@ export async function POST(request: Request) {
   if (
     !body ||
     typeof body.email !== "string" ||
-    typeof body.password !== "string" ||
-    !credentialsAreValid(body.email, body.password)
+    typeof body.password !== "string"
   ) {
     await new Promise((resolve) => setTimeout(resolve, 450));
     return NextResponse.json(
@@ -32,8 +30,11 @@ export async function POST(request: Request) {
     );
   }
   try {
+    if (!(await authenticate(body.email, body.password))) {
+      await new Promise((resolve) => setTimeout(resolve, 450));
+      return NextResponse.json({ error: "Email or password is incorrect." }, { status: 401 });
+    }
     const token = createSessionToken(body.email);
-    await syncAdminAccount();
     const response = NextResponse.json({ success: true });
     response.cookies.set(SESSION_COOKIE, token, sessionCookieOptions);
     return response;

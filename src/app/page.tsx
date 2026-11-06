@@ -1,46 +1,11 @@
-import { siteUrl } from "@/lib/site-url";
-import {
-  AboutContent,
-  EducationContent,
-  JournalContent,
-} from "@/components/portfolio-content";
-import Portfolio from "@/components/portfolio";
-import { getSiteData } from "@/lib/site-data";
-
+﻿import DreamBoard from "@/components/dream-board";
+import { getOpportunities } from "@/lib/opportunities";
+import { scholarshipCatalogue } from "@/data/scholarships";
 export const dynamic = "force-dynamic";
-
 export default async function Home() {
-  const data = await getSiteData();
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: data.name,
-    jobTitle: data.role,
-    description: data.heroDescription,
-    email: `mailto:${data.email}`,
-    telephone: data.kenyaPhone || data.ugandaPhone,
-    url: siteUrl,
-    sameAs: [data.linkedin, data.x, data.instagram, data.facebook].filter(
-      Boolean,
-    ),
-    knowsAbout: data.skills,
-    address: { "@type": "PostalAddress", addressRegion: "East Africa" },
-  };
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-        }}
-      />
-      <Portfolio
-        data={data}
-        aboutContent={<AboutContent data={data} />}
-        educationContent={<EducationContent data={data} />}
-        journalContent={<JournalContent />}
-      />
-    </>
-  );
+  const result = await Promise.race([
+    getOpportunities().then(posts=>({posts,unavailable:false})),
+    new Promise<{posts:typeof scholarshipCatalogue;unavailable:boolean}>(resolve=>setTimeout(()=>resolve({posts:scholarshipCatalogue,unavailable:true}),1800)),
+  ]);
+  return <DreamBoard {...result}/>;
 }

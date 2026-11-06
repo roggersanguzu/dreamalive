@@ -1,99 +1,21 @@
-import { getSiteData } from "@/lib/site-data";
-import SiteMediaProvider from "@/components/site-media-provider";
-import { siteUrl } from "@/lib/site-url";
-import type { Metadata, Viewport } from "next";
+﻿import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-const manrope = localFont({
-  src: "../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2",
-  variable: "--font-manrope",
-  display: "swap",
-  preload: true,
-});
-import "./globals.css";
-import "./redesign.css";
-import "./interactions.css";
-const description =
-  "Discover Eric Ayamba’s work in community-led education, rural development and servant leadership, including Jasper Primary School in Nyairongo, Uganda.";
+import { siteUrl } from "@/lib/site-url";
+import "./dream.css";
+import "./portal.css";
+import "./studio.css";
+import "./refinements.css";
+import ScrollMotion from "@/components/ui/scroll-motion";
+import ExperienceProvider from "@/components/ui/experience-provider";
+const manrope = localFont({ src: "../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2", variable: "--font-manrope", display: "swap" });
+const description = "Find scholarships, jobs, fellowships and opportunities with Dream Alive. Connecting young people across Africa with a world of possibility.";
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: "Eric Ayamba | Education, Leadership & Community",
-    template: "%s | Eric Ayamba",
-  },
-  description,
-  keywords: [
-    "Eric Ayamba",
-    "Jasper Primary School",
-    "Nyairongo",
-    "community service",
-    "education advocate",
-    "rural education Uganda",
-  ],
-  authors: [{ name: "Eric Ayamba" }],
-  creator: "Eric Ayamba",
-  publisher: "Eric Ayamba",
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: "en_UG",
-    url: siteUrl,
-    siteName: "Eric Ayamba",
-    title: "Eric Ayamba | People. Purpose. Possibility.",
-    description,
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Eric Ayamba | education, leadership and community",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Eric Ayamba | Education & Community",
-    description,
-    creator: "@ericayamba",
-    images: ["/opengraph-image"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  category: "education",
-  icons: { icon: "/icon.svg", apple: "/apple-icon.png" },
-  manifest: "/manifest.webmanifest",
+  metadataBase: new URL(siteUrl), title: { default: "Dream Alive | A world of opportunity", template: "%s | Dream Alive" }, description,
+  openGraph: { type: "website", siteName: "Dream Alive", title: "Dream Alive | A world of opportunity", description, images: ["/opengraph-image"] },
+  twitter: { card: "summary_large_image", title: "Dream Alive", description, images: ["/opengraph-image"] },
+  icons: { icon: "/image.png", apple: "/image.png" }, manifest: "/manifest.webmanifest",
 };
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  themeColor: "#252e40",
-};
-export default async function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
-  const data = await getSiteData();
-  return (
-    <html
-      lang="en"
-      data-theme="dark"
-      className={manrope.variable}
-      suppressHydrationWarning
-    >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{const t=localStorage.getItem("portfolio-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark";const a=JSON.parse(localStorage.getItem("portfolio-accessibility")||"{}");for(const k of ["large","motion","contrast","links"])document.documentElement.setAttribute("data-access-"+k,String(a[k]===true))}catch{}`,
-          }}
-        />
-      </head>
-      <body><SiteMediaProvider media={data.media || {}}>{children}</SiteMediaProvider></body>
-    </html>
-  );
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#001f54" };
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en" className={manrope.variable} suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:`try{const p=JSON.parse(localStorage.getItem("dream-alive-experience")||"{}");const h=document.documentElement;const t=p.theme==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):p.theme==="dark"?"dark":"light";h.dataset.portalTheme=t;h.style.colorScheme=t;h.dataset.largeText=String(p.largeText===true);h.dataset.highContrast=String(p.contrast===true);h.dataset.reducedMotion=String(p.reducedMotion===true)}catch{}`}}/></head><body><a className="da-skip" href="#main-content">Skip to content</a><ExperienceProvider>{children}<ScrollMotion/></ExperienceProvider></body></html>;
 }

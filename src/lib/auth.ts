@@ -6,7 +6,7 @@
 } from "node:crypto";
 import { cookies } from "next/headers";
 import { getDatabase } from "./db";
-export const SESSION_COOKIE = "eric_ayamba_session";
+export const SESSION_COOKIE = "dream_alive_session";
 const SESSION_DURATION = 60 * 60 * 8;
 function secret() {
   const value = process.env.AUTH_SECRET;
@@ -84,7 +84,6 @@ export function verifySessionToken(token?: string) {
     const payload = JSON.parse(Buffer.from(body, "base64url").toString());
     return (
       typeof payload.email === "string" &&
-      payload.email === process.env.ADMIN_EMAIL?.trim().toLowerCase() &&
       typeof payload.expires === "number" &&
       payload.expires > Date.now() / 1000
     );
@@ -92,9 +91,30 @@ export function verifySessionToken(token?: string) {
     return false;
   }
 }
-export async function isAdmin() {
+export type SessionUser = { email: string; role: "admin" | "manager"; name: string };
+export async function getSessionUser(): Promise<SessionUser | null> {
   const store = await cookies();
-  return verifySessionToken(store.get(SESSION_COOKIE)?.value);
+  const token = store.get(SESSION_COOKIE)?.value;
+  if (!verifySessionToken(token)) return null;
+  const { email } = JSON.parse(Buffer.from(token!.split(".")[0], "base64url").toString());
+  if (email === process.env.ADMIN_EMAIL?.trim().toLowerCase()) return { email, role: "admin", name: "Main administrator" };
+  const db = await getDatabase();
+  const user = await db?.collection("account_managers").findOne({ email, active: true });
+  return user ? { email, role: "manager", name: user.name } : null;
+}
+export async function isAdmin() {
+  return (await getSessionUser())?.role === "admin";
+}
+export function hashPassword(password: string) {
+  const salt = randomBytes(16).toString("hex");
+  return { salt, passwordHash: scryptSync(password, salt, 64).toString("hex") };
+}
+export async function authenticate(email: string, password: string) {
+  if (password.length > 256 || email.length > 254) return false;
+  if (credentialsAreValid(email, password)) { await syncAdminAccount(); return true; }
+  const db = await getDatabase();
+  const user = await db?.collection("account_managers").findOne({ email: email.trim().toLowerCase(), active: true });
+  return Boolean(user?.salt && user?.passwordHash && safeEqual(scryptSync(password, user.salt, 64).toString("hex"), user.passwordHash));
 }
 export const sessionCookieOptions = {
   httpOnly: true,

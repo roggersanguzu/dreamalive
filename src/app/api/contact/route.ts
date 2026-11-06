@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          "Enter your name, a valid email and a message of 10–5,000 characters.",
+          "Enter your name, a valid email and a message of 10-5,000 characters.",
       },
       { status: 400 },
     );
@@ -59,7 +59,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          "The inbox is temporarily unavailable. Please contact Eric on LinkedIn or try again later.",
+          "The inbox is temporarily unavailable. Please email ndreamalive@gmail.com or call +211 926 000 165 / +256 777 500 775.",
       },
       { status: 503 },
     );

@@ -1,17 +1,4 @@
 ﻿import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
-  return {
-    name: "Eric Ayamba | Community & Education",
-    short_name: "Eric Ayamba",
-    description:
-      "People. Purpose. Possibility. Education and community initiatives by Eric Ayamba.",
-    start_url: "/",
-    display: "standalone",
-    background_color: "#252e40",
-    theme_color: "#252e40",
-    icons: [
-      { src: "/icon.png", sizes: "512x512", type: "image/png", purpose: "any" },
-      { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },
-    ],
-  };
+  return { name: "Dream Alive | A world of opportunity", short_name: "Dream Alive", description: "Scholarships, jobs, fellowships and opportunities. Keeping dreams alive.", start_url: "/", display: "standalone", background_color: "#f4f7fb", theme_color: "#001f54", icons: [{ src: "/image.png", sizes: "any", type: "image/png" }] };
 }
