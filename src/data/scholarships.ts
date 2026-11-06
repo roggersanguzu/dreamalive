@@ -12,7 +12,7 @@ function toPost(record: CatalogueRecord, id: string): Opportunity {
     benefits: record.benefits || "Award coverage and value are determined by the provider. Confirm whether tuition, maintenance, travel and other costs are included before making financial plans.",
     funding: record.funding || "Programme dependent", deadline: record.deadline || "", url: record.url,
     image: record.image ? `/images/opportunities/${record.image}.jpg` : "", featured: Boolean(record.featured),
-    status: "published", createdAt: `${checkedAt}T00:00:00Z`, updatedAt: `${checkedAt}T00:00:00Z`, author: "Dream Alive editorial catalogue",
+    status: "published", createdAt: `${checkedAt}T00:00:00Z`, updatedAt: `${checkedAt}T00:00:00Z`, author: "Dream Alive Network editorial catalogue",
     degreeLevels: record.degrees || ["Postgraduate"], applicationStatus: record.applicationStatus || "check-dates",
     sourceUrl: record.sourceUrl || record.url, checkedAt, deadlineNote: record.deadlineNote || "Application windows and scholarship availability can change. Confirm the current cycle with the provider.", amount: record.amount, catalogue: true,
   };

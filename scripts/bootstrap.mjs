@@ -21,5 +21,5 @@ try {
   await db.collection("opportunities").createIndex({ status: 1, featured: -1, createdAt: -1 });
   await db.collection("platform_settings").createIndex({ key: 1 }, { unique: true });
   await db.collection("platform_settings").updateOne({ key: "dream-alive" }, { $setOnInsert: { socials: [{ name: "LinkedIn", url: "https://www.linkedin.com/company/dream-alive-network/" }] } }, { upsert: true });
-  console.log("Dream Alive database ready. Main administrator synchronized; existing content preserved.");
+  console.log("Dream Alive Network database ready. Main administrator synchronized; existing content preserved.");
 } finally { await client.close(); }

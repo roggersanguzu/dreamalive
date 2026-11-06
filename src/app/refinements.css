@@ -8,6 +8,7 @@ html[data-portal-theme=dark] .hero-featured-card{background:linear-gradient(140d
 html[data-reduced-motion=true] [data-motion-ready],html[data-reduced-motion=true] .has-entered{opacity:1!important;transform:none!important}html[data-reduced-motion=true] *,html[data-reduced-motion=true] *:before,html[data-reduced-motion=true] *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}@media(prefers-reduced-motion:reduce){[data-motion-ready]{opacity:1!important;transform:none!important}*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* Text uses the foreground palette, including labels and native form controls. */
+.portal-brand .portal-wordmark small{font-size:10px;letter-spacing:2px}
 .roadmap-number{color:var(--portal-muted)}
 html[data-portal-theme=dark] .directory-categories>button.is-active>span{background:#15477f;color:#fff}
 .portal-site :is(input,textarea)::placeholder,.da-form input::placeholder{color:var(--portal-muted);opacity:1}

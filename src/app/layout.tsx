@@ -8,11 +8,11 @@ import "./refinements.css";
 import ScrollMotion from "@/components/ui/scroll-motion";
 import ExperienceProvider from "@/components/ui/experience-provider";
 const manrope = localFont({ src: "../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2", variable: "--font-manrope", display: "swap" });
-const description = "Find scholarships, jobs, fellowships and opportunities with Dream Alive. Connecting young people across Africa with a world of possibility.";
+const description = "Find scholarships, jobs, fellowships and opportunities with Dream Alive Network. Connecting young people across Africa with a world of possibility.";
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl), title: { default: "Dream Alive | A world of opportunity", template: "%s | Dream Alive" }, description,
-  openGraph: { type: "website", siteName: "Dream Alive", title: "Dream Alive | A world of opportunity", description, images: ["/opengraph-image"] },
-  twitter: { card: "summary_large_image", title: "Dream Alive", description, images: ["/opengraph-image"] },
+  metadataBase: new URL(siteUrl), title: { default: "Dream Alive Network | A world of opportunity", template: "%s | Dream Alive Network" }, description,
+  openGraph: { type: "website", siteName: "Dream Alive Network", title: "Dream Alive Network | A world of opportunity", description, images: ["/opengraph-image"] },
+  twitter: { card: "summary_large_image", title: "Dream Alive Network", description, images: ["/opengraph-image"] },
   icons: { icon: "/image.png", apple: "/image.png" }, manifest: "/manifest.webmanifest",
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#001f54" };
